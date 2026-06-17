@@ -44,6 +44,8 @@ import subprocess
 import traceback
 from pathlib import Path
 
+import icao_abbrev as ia   # ICAO 缩写规则 (与 build_hotwords.py 共用)
+
 # ============================================================
 # 配置区
 # ============================================================
@@ -65,14 +67,6 @@ DEFAULT_PROMPT = (
 TERM_FIXES = {
     r"\bPilot Incapacitated\b": "Pilot Incapacitation",
 }
-
-# 用于从文本里抽呼号 (与 build_hotwords.py 保持一致, 可自行增删)
-AIRLINE_WORDS = [
-    "China Eastern", "Air China", "China Southern", "Hainan", "Shenzhen",
-    "Xiamen", "Spring", "Juneyao", "Sichuan", "Shandong", "Tianjin",
-    "Cathay", "Eva", "Starlux", "Singapore", "Lufthansa", "Emirates",
-    "Qatar", "United", "Delta", "Air Canton", "Starwalker",
-]
 
 CONTROLLER_KEYWORDS = [
     "climb", "descend", "cleared", "contact", "maintain", "turn left",
@@ -222,21 +216,10 @@ def group_utterances(words):
             cur["text"] += " " + w["word"]
     if cur:
         utts.append(cur)
+    # 文本归一成 ICAO 缩写形式 (口语呼号->三字码, lima 4->L4, L 13->L13)
     for u in utts:
-        u["text"] = re.sub(r"\s+", " ", u["text"]).strip()
+        u["text"] = ia.normalize_text(u["text"])
     return utts
-
-
-def extract_callsigns(text):
-    """从一段文本里抽呼号 (航司词+数字, 以及 N 注册号)。返回小写集合。"""
-    found = set()
-    low = text.lower()
-    for air in AIRLINE_WORDS:
-        for m in re.finditer(rf"{re.escape(air.lower())}\s+(\d{{1,4}})", low):
-            found.add(f"{air.lower()} {m.group(1)}")
-    for m in re.finditer(r"\bN\d{1,5}[A-Z]{0,2}\b", text):
-        found.add(m.group(0).upper())
-    return found
 
 
 def _zscores(d):
@@ -273,7 +256,7 @@ def identify_controller(utts):
         s["turns"] += 1
         s["speech"] += max(0.0, u["end"] - u["start"])
         s["words"] += len(u["text"].split())
-        s["callsigns"] |= extract_callsigns(u["text"])
+        s["callsigns"] |= ia.extract_callsigns(u["text"])
         for kw in CONTROLLER_KEYWORDS:
             s["ctrl"] += txt.count(kw)
         for kw in PILOT_KEYWORDS:
@@ -354,7 +337,7 @@ def cut_controller_audio(audio_np, turns, controller):
 # ============================================================
 def clean_controller_text(utts, controller):
     parts = [u["text"] for u in utts if u["speaker"] == controller]
-    text = " ".join(parts)
+    text = ia.normalize_text(" ".join(parts))   # 幂等, 确保缩写一致
     for pat, rep in TERM_FIXES.items():
         text = re.sub(pat, rep, text, flags=re.IGNORECASE)
     for z, e in {"，": ",", "。": ".", "？": "?", "！": "!", "：": ":",

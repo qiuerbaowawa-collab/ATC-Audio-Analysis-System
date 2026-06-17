@@ -9,7 +9,25 @@
 文件清单：
 - `atc_batch.py` —— 主程序（批量、断点续跑、切音频、**多信号管制员判定**）
 - `build_hotwords.py` —— 从你的初步文本提取呼号/航路点，生成热词（提精度的关键）
+- `icao_abbrev.py` —— **ICAO 缩写规则**（口语航司→三字码、拼读字母点位→缩写），两个脚本共用
 - `requirements.txt`
+- `examples/` —— 用你这批初识别文本（609 个文件）生成的 `hotwords.txt` / `aviation_prompt.txt`，可直接参考或使用
+
+### ICAO 缩写规则（按你的要求）
+
+`icao_abbrev.py` 把口语形式按 ICAO 规则归一成标准缩写，呼号识别和输出文本都用它：
+
+| 输入（口语/分写） | 输出（ICAO 缩写） |
+|---|---|
+| china eastern 523 | `CES 523` |
+| china southern 648 | `CSN 648` |
+| air china 134 / japan 11 / air canada 407 | `CCA 134` / `JAL 11` / `ACA 407` |
+| 等待点 lima 4 / papa 9 | `L4` / `P9` |
+| 分写的滑行道 L 13 / P 10 | `L13` / `P10` |
+| QNH 1013 / ILS 27 | 原样保留（**不**当成呼号） |
+
+航司映射表（china southern→CSN 等）和拼读字母表都在 `icao_abbrev.py` 顶部，
+按需增删。`*_controller.txt`、`*_full.txt`、`index.csv` 里的呼号/点位都是缩写形式。
 
 ---
 

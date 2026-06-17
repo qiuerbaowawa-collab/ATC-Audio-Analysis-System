@@ -1,0 +1,224 @@
+# === 航司 (三字码  全称  出现呼号数) ===
+JAL	Japan Airlines	75
+DKH	Juneyao	52
+KAL	Korean Air	31
+CSN	China Southern	19
+QFA	Qantas	19
+CCA	Air China	18
+THA	Thai	18
+CQH	Spring	17
+ANA	All Nippon	16
+CDG	Shandong	16
+THY	Turkish	13
+AAR	Asiana	12
+CSC	Sichuan	11
+AFR	Air France	9
+ACA	Air Canada	9
+QTR	Qatar	8
+CXA	Xiamen	8
+JNA	Jin Air	8
+CSZ	Shenzhen	8
+PAL	Philippine	7
+SIA	Singapore	7
+GIA	Garuda	6
+EVA	EVA Air	6
+CHH	Hainan	6
+MAS	Malaysia	5
+CAL	China Airlines	4
+BAW	British Airways	4
+UAL	United	2
+DLH	Lufthansa	2
+ETH	Ethiopian	2
+ASA	Alaska	1
+FDX	FedEx	1
+AAL	American	1
+UAE	Emirates	1
+MDA	?	1
+SWA	Southwest	1
+CSH	Shanghai	1
+
+# === 呼号 ICAO 形式 (出现次数) ===
+CSN 648	52
+CCA 134	25
+JAL 9	20
+JAL 93	15
+THY 90	11
+JAL 919	10
+JAL 3406	10
+THY 198	10
+KAL 082	8
+CQH 698	8
+KAL 2173	7
+CDG 8086	7
+CCA 986	7
+JAL 933	6
+JAL 651	6
+AFR 274	6
+PAL 421	5
+DLH 648	5
+AAR 106	5
+CCA 421	5
+JAL 346	4
+KAL 2131	4
+KAL 210	4
+AAR 105	4
+JAL 6778	4
+JNA 347	4
+JAL 111	3
+CAL 131	3
+JAL 810	3
+JAL 6774	3
+CCA 340	3
+AAR 340	3
+CDG 806	3
+JAL 935	3
+KAL 036	3
+ANA 777	3
+CHH 810	3
+AAR 114	3
+JAL 29	3
+JAL 11	2
+JAL 316	2
+CSN 64	2
+JAL 437	2
+JAL 2210	2
+JAL 2209	2
+JAL 633	2
+JAL 408	2
+JAL 993	2
+KAL 217	2
+EVA 264	2
+KAL 213	2
+ANA 826	2
+KAL 023	2
+DLH 173	2
+KAL 072	2
+CDG 808	2
+CQH 111	2
+THY 900	2
+THY 890	2
+CSN 624	2
+
+# === 等待点 / 滑行道 (字母+数字) ===
+Y12	50
+Y11	40
+J1	32
+T11	27
+H11	27
+P11	25
+J11	24
+J12	24
+N12	19
+R34	17
+Y29	16
+T12	13
+C11	11
+L4	10
+J131	10
+R9	10
+N11	10
+N1	10
+E2	9
+X12	9
+Q14	9
+G12	8
+J4	8
+H12	8
+P9	7
+Q11	7
+C12	7
+Q15	7
+C2	6
+S11	6
+T2	6
+L11	6
+T4	6
+E5	5
+D197	5
+V8	5
+Y13	5
+V4	5
+L3	4
+S5	4
+E9	4
+V5	4
+Q12	4
+C10	4
+N2	4
+V521	4
+X11	4
+J13	3
+L9	3
+L2	3
+D5	3
+S12	3
+Q4	3
+R11	3
+W90	3
+B11	3
+E11	3
+J5	3
+H9	3
+X9	3
+
+# === 高频专业词 ===
+afternoon	526
+thank	334
+control	321
+direct	169
+fukuoka	140
+apron	131
+speed	111
+tokyo	75
+kobe	63
+meters	60
+gukdo	55
+request	51
+level	51
+daegu	51
+point	44
+seoul	44
+cargo	43
+departure	43
+due	43
+wind	42
+traffic	41
+bye	41
+then	41
+now	40
+continue	39
+qingdao	38
+radar	37
+normal	37
+mach	34
+reach	32
+resume	31
+heavy	29
+commuter	28
+rebit	25
+sapra	24
+confirm	23
+miles	23
+after	22
+kansai	20
+greater	20
+shtle	19
+ahead	18
+holding	17
+cross	17
+transition	17
+number	16
+how	16
+glory	16
+king	16
+newsky	15
+fly	15
+reduce	15
+skymark	14
+rakda	14
+minutes	14
+basem	14
+break	14
+west	13
+long	13
+clock	13
