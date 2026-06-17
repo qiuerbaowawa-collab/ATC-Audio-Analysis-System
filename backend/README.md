@@ -1,5 +1,13 @@
 # ATC Controller Extraction — Python Backend
 
+> **On an Apple Silicon Mac processing 600+ files?** Use the batch system in
+> [`batch/`](./batch) instead — it uses mlx-whisper (much faster on M-series),
+> with resume/skip, per-file error isolation, hotword injection from your own
+> transcripts, and an `index.csv` summary. This `atc_pipeline` package below is
+> the faster-whisper / library-call variant for NVIDIA/CPU and programmatic use.
+> Both share the same multi-signal controller-vs-pilot logic.
+
+
 Real audio processing for the ATC Audio Analysis System: identify speakers
 by **voiceprint (音色)**, transcribe with **high-accuracy speech-to-text**,
 match each voice to a **role (controller vs pilot)**, and extract **only the
