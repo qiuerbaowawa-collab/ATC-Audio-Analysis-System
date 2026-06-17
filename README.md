@@ -30,6 +30,25 @@
 - ✅ **Rich Analysis** - Not just recognition, but detailed learning insights
 - ✅ **Export Options** - Export results as JSON, PDF, or TXT for further study
 
+## 🎙️ Real Audio Processing (Controller Extraction)
+
+The browser app analyzes **text** and **simulates** audio. For **real**
+audio — identify speakers by **voiceprint (音色)**, transcribe with
+**high-accuracy ASR**, match each voice to a **role (controller vs pilot)**,
+and extract **only the controller's audio and text** — use the Python
+backend in [`backend/`](./backend):
+
+```bash
+cd backend
+pip install -r requirements.txt
+python -m atc_pipeline.cli recording.wav --out-dir results/
+# → results/controller_only.wav + controller_transcript.txt
+```
+
+No GPU? Try the dependency-free logic demo: `python backend/examples/demo_offline.py`.
+See [backend/README.md](./backend/README.md) for how the controller is
+identified from anonymous voiceprints.
+
 ## 🚀 Quick Start
 
 ### Option 1: Direct Web Use (Recommended)
@@ -351,8 +370,9 @@ Found a bug or have a feature idea?
 ## 📈 Roadmap
 
 ### Version 1.1 (Q1 2024)
-- [ ] Real audio processing with Whisper API
-- [ ] Speaker diarization with Pyannote
+- [x] Real audio processing with Whisper API — see [`backend/`](./backend)
+- [x] Speaker diarization with Pyannote — see [`backend/`](./backend)
+- [x] Controller-vs-pilot role assignment + controller-only extraction — see [`backend/`](./backend)
 - [ ] Advanced accent classification
 - [ ] Multi-language support expansion
 

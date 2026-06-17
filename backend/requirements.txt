@@ -1,0 +1,24 @@
+# ATC Audio Analysis - Python processing backend
+#
+# Core ML stack. The pipeline degrades gracefully: heavy deps are imported
+# lazily inside their modules, so the pure-logic parts (role assignment,
+# text normalization, alignment) and the unit tests run without them.
+
+# --- Speech-to-text (high accuracy) ---
+faster-whisper>=1.0.0        # CTranslate2 Whisper backend (large-v3), word timestamps
+
+# --- Speaker diarization (voiceprint / 音色) ---
+pyannote.audio>=3.1.0        # speaker-diarization-3.1 pipeline + embeddings
+torch>=2.0.0                 # backend for pyannote
+torchaudio>=2.0.0
+
+# --- Audio I/O and DSP ---
+soundfile>=0.12.1
+numpy>=1.24.0
+scipy>=1.10.0
+librosa>=0.10.0              # resampling / loudness features for role cues
+
+# --- API server (optional, see server.py) ---
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
